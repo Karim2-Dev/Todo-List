@@ -1,5 +1,7 @@
 .App {
   text-align: center;
+  background: #282c34;
+  min-height: 100vh;
 }
 
 .App-logo {
@@ -35,4 +37,19 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.icon-button,
+.todo-card {
+  transition: all 0.3s !important;
+}
+.icon-button:hover {
+  background-color: #c5c5c5 !important;
+  box-shadow: 0 7px 7px rgba(0, 0, 0, 0.4);
+}
+
+.todo-card:hover {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  box-shadow: 0 7px 7px rgba(0, 0, 0, 0.4);
 }
