@@ -1,12 +1,11 @@
 import "./App.css";
 import ToDoList from "./components/ToDoList";
-import { TodosContext } from "./context/TodosContext";
 import { useState } from "react";
 import { createTheme, ThemeProvider } from "@mui/material";
 import { AlertContext } from "./context/AlertContext";
+import { TodosProvider } from "./context/TodosContext";
 
 function App() {
-  const [useTodos, setTodos] = useState([]);
   const [sideAlerts, setSideAlerts] = useState({
     check: false,
     edit: false,
@@ -22,8 +21,8 @@ function App() {
   });
   return (
     <ThemeProvider theme={theme}>
-      <AlertContext.Provider value={{ sideAlerts, setSideAlerts }}>
-        <TodosContext.Provider value={{ useTodos, setTodos }}>
+      <TodosProvider>
+        <AlertContext.Provider value={{ sideAlerts, setSideAlerts }}>
           <div
             style={{
               display: "flex",
@@ -38,8 +37,8 @@ function App() {
           >
             <ToDoList />
           </div>
-        </TodosContext.Provider>
-      </AlertContext.Provider>
+        </AlertContext.Provider>
+      </TodosProvider>
     </ThemeProvider>
   );
 }
